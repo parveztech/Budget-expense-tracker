@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transactions | Budget Tracker</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <header>
+            <h1>💰 All Transactions</h1>
+            <p>Track your income and expenses</p>
+        </header>
+
+
+        <!-- Navigation -->
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/add-income">Add Income</a>
+            <a href="/add-expense">Add Expense</a>
+            <a href="/transactions">Transactions</a>
+        </nav>
+
+
+        <!-- Transaction Heading -->
+
+        <h2>Transaction History</h2>
+
+
+        <!-- Transactions Table -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ record["name"] }}</td>
+
+                        <td>
+                            {% if record["type"] == "Income" %}
+                                <span class="income-label">
+                                    Income
+                                </span>
+                            {% else %}
+                                <span class="expense-label">
+                                    Expense
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            ₹{{ "%.2f"|format(record["amount"]) }}
+                        </td>
+
+                        <td>{{ record["category"] }}</td>
+
+                        <td>{{ record["date"] }}</td>
+
+                        <td>
+                            {{ record["description"] or "-" }}
+                        </td>
+
+                        <td>
+
+                            {% if record["type"] == "Expense" %}
+
+                                <a class="edit-btn"
+                                   href="/expenses/edit/{{ record['id'] }}">
+                                    Edit
+                                </a>
+
+                                <form
+                                    action="/expenses/delete/{{ record['id'] }}"
+                                    method="POST"
+                                    class="delete-form">
+
+                                    <button
+                                        type="submit"
+                                        class="delete-btn"
+                                        onclick="return confirmDelete()">
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <span>-</span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8">
+                            No transactions found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Back Button -->
+
+        <div class="actions">
+
+            <a href="/" class="btn">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>

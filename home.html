@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>💰 Budget Tracker</h1>
+            <p>Manage your money smartly</p>
+        </header>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/add-income">Add Income</a>
+            <a href="/add-expense">Add Expense</a>
+            <a href="/transactions">Transactions</a>
+        </nav>
+
+        <h2>Financial Overview</h2>
+
+        <div class="cards">
+
+            <div class="card balance">
+                <h3>Total Balance</h3>
+                <h2>₹{{ "%.2f"|format(balance) }}</h2>
+            </div>
+
+            <div class="card income">
+                <h3>Total Income</h3>
+                <h2>₹{{ "%.2f"|format(total_income) }}</h2>
+            </div>
+
+            <div class="card expense">
+                <h3>Total Expenses</h3>
+                <h2>₹{{ "%.2f"|format(total_expenses) }}</h2>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <a href="/add-income" class="btn">+ Add Income</a>
+            <a href="/add-expense" class="btn">+ Add Expense</a>
+        </div>
+
+        <h2>Recent Expenses</h2>
+
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                </tr>
+
+                {% for expense in recent_expenses %}
+                <tr>
+                    <td>{{ expense["title"] }}</td>
+                    <td>₹{{ expense["amount"] }}</td>
+                    <td>{{ expense["category"] }}</td>
+                    <td>{{ expense["date"] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">No expenses yet.</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+        </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

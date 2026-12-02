@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Income</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2>Add New Income</h2>
+
+    <form action="/income/add" method="POST">
+
+        <label>Income Source</label>
+        <input type="text" name="source"
+               placeholder="Salary, Freelancing..." required>
+
+        <label>Amount (₹)</label>
+        <input type="number" name="amount"
+               step="0.01" min="0.01" required>
+
+        <label>Date</label>
+        <input type="date" name="date" required>
+
+        <button type="submit">Save Income</button>
+
+    </form>
+
+    <a href="/">Back to Dashboard</a>
+
+</div>
+        <script src="/static/script.js"></script>
+</body>
+</html>

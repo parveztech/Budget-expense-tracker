@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Expense</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2>{{ "Update Expense" if expense else "Add New Expense" }}</h2>
+
+    <form action="{{ '/expenses/update/' ~ expense['id'] if expense else '/expenses/add' }}"
+          method="POST">
+
+        <label>Expense Title</label>
+        <input type="text" name="title"
+               value="{{ expense['title'] if expense else '' }}" required>
+
+        <label>Amount (₹)</label>
+        <input type="number" name="amount" step="0.01" min="0.01"
+               value="{{ expense['amount'] if expense else '' }}" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            {% for cat in ["Food", "Travel", "Shopping", "Bills", "Education", "Health", "Other"] %}
+            <option value="{{ cat }}"
+                {% if expense and expense['category'] == cat %}selected{% endif %}>
+                {{ cat }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Date</label>
+        <input type="date" name="date"
+               value="{{ expense['date'] if expense else '' }}" required>
+
+        <label>Description</label>
+        <textarea name="description">{{ expense['description'] if expense else '' }}</textarea>
+
+        <button type="submit">
+            {{ "Update Expense" if expense else "Save Expense" }}
+        </button>
+
+    </form>
+
+    <a href="/">Back to Dashboard</a>
+    <script src="/static/script.js"></script>
+</div>
+
+</body>
+</html>
